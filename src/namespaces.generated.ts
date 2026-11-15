@@ -311,6 +311,8 @@ export interface AstrowayNamespaces {
     dreamsDecode(body: PostBody<'/esoteric/dreams/decode'>, options?: CallOptions): ResultPromise<PostData<'/esoteric/dreams/decode'>>;
     /** Dream Symbol Dictionary (GET /esoteric/dreams) */
     dreamsGet(options?: CallOptions): ResultPromise<GetData<'/esoteric/dreams'>>;
+    /** Dream Journal Analysis (POST /esoteric/dreams/journal) */
+    dreamsJournal(body: PostBody<'/esoteric/dreams/journal'>, options?: CallOptions): ResultPromise<PostData<'/esoteric/dreams/journal'>>;
     /** Recurring Dream Themes (GET /esoteric/dreams/recurring-themes) */
     dreamsRecurringThemesGet(options?: CallOptions): ResultPromise<GetData<'/esoteric/dreams/recurring-themes'>>;
   };
@@ -381,6 +383,14 @@ export interface AstrowayNamespaces {
   gauquelinSectors: {
     /** Gauquelin Sectors (POST /gauquelin-sectors) */
     compute(body: PostBody<'/gauquelin-sectors'>, options?: CallOptions): ResultPromise<PostData<'/gauquelin-sectors'>>;
+  };
+  geo: {
+    /** Nearest place to coordinates (GET /geo/reverse) */
+    reverseGet(query?: GetQuery<'/geo/reverse'>, options?: CallOptions): ResultPromise<GetData<'/geo/reverse'>>;
+    /** Place search (GET /geo/search) */
+    searchGet(query?: GetQuery<'/geo/search'>, options?: CallOptions): ResultPromise<GetData<'/geo/search'>>;
+    /** Time zone and UTC offset at a point (GET /geo/timezone) */
+    timezoneGet(query?: GetQuery<'/geo/timezone'>, options?: CallOptions): ResultPromise<GetData<'/geo/timezone'>>;
   };
   geodetic: {
     /** Geodetic Equivalents (POST /geodetic) */
@@ -583,14 +593,26 @@ export interface AstrowayNamespaces {
   iching: {
     /** By Question (POST /iching/by-question) */
     byQuestion(body: PostBody<'/iching/by-question'>, options?: CallOptions): ResultPromise<PostData<'/iching/by-question'>>;
+    /** Hexagram Compatibility (POST /iching/compatibility) */
+    compatibility(body: PostBody<'/iching/compatibility'>, options?: CallOptions): ResultPromise<PostData<'/iching/compatibility'>>;
     /** I Ching Hexagram (DEPRECATED: use /iching/throw-coins) (POST /iching) */
     compute(body: PostBody<'/iching'>, options?: CallOptions): ResultPromise<PostData<'/iching'>>;
     /** Daily I Ching (POST /iching/daily) */
     daily(body: PostBody<'/iching/daily'>, options?: CallOptions): ResultPromise<PostData<'/iching/daily'>>;
+    /** Plum Blossom (Mei Hua) Cast (POST /iching/plum-blossom) */
+    plumBlossom(body: PostBody<'/iching/plum-blossom'>, options?: CallOptions): ResultPromise<PostData<'/iching/plum-blossom'>>;
+    /** I Ching Reading (Legge text) (POST /iching/reading) */
+    reading(body: PostBody<'/iching/reading'>, options?: CallOptions): ResultPromise<PostData<'/iching/reading'>>;
     /** Throw Coins (POST /iching/throw-coins) */
     throwCoins(body: PostBody<'/iching/throw-coins'>, options?: CallOptions): ResultPromise<PostData<'/iching/throw-coins'>>;
+    /** Trigram Analysis (POST /iching/trigram-analysis) */
+    trigramAnalysis(body: PostBody<'/iching/trigram-analysis'>, options?: CallOptions): ResultPromise<PostData<'/iching/trigram-analysis'>>;
+    /** The Eight Trigrams (GET /iching/trigrams) */
+    trigramsGet(options?: CallOptions): ResultPromise<GetData<'/iching/trigrams'>>;
     /** With Changing Lines (POST /iching/with-changing-lines) */
     withChangingLines(body: PostBody<'/iching/with-changing-lines'>, options?: CallOptions): ResultPromise<PostData<'/iching/with-changing-lines'>>;
+    /** Yearly Hexagram (POST /iching/yearly) */
+    yearly(body: PostBody<'/iching/yearly'>, options?: CallOptions): ResultPromise<PostData<'/iching/yearly'>>;
   };
   ingresses: {
     /** Planet Ingresses (POST /ingresses) */
@@ -759,6 +781,8 @@ export interface AstrowayNamespaces {
     chaldeanPinnacles(body: PostBody<'/numerology/chaldean/pinnacles'>, options?: CallOptions): ResultPromise<PostData<'/numerology/chaldean/pinnacles'>>;
     /** Soul Urge / Heart's Desire (chaldean) (POST /numerology/chaldean/soul-urge) */
     chaldeanSoulUrge(body: PostBody<'/numerology/chaldean/soul-urge'>, options?: CallOptions): ResultPromise<PostData<'/numerology/chaldean/soul-urge'>>;
+    /** House number numerology (POST /numerology/house-number) */
+    houseNumber(body: PostBody<'/numerology/house-number'>, options?: CallOptions): ResultPromise<PostData<'/numerology/house-number'>>;
     /** Balance (kabbalistic) (POST /numerology/kabbalistic/balance) */
     kabbalisticBalance(body: PostBody<'/numerology/kabbalistic/balance'>, options?: CallOptions): ResultPromise<PostData<'/numerology/kabbalistic/balance'>>;
     /** Birthday (kabbalistic) (POST /numerology/kabbalistic/birthday) */
@@ -803,6 +827,12 @@ export interface AstrowayNamespaces {
     kabbalisticStrictPinnacles(body: PostBody<'/numerology/kabbalistic-strict/pinnacles'>, options?: CallOptions): ResultPromise<PostData<'/numerology/kabbalistic-strict/pinnacles'>>;
     /** Soul Urge / Heart's Desire (kabbalistic-strict) (POST /numerology/kabbalistic-strict/soul-urge) */
     kabbalisticStrictSoulUrge(body: PostBody<'/numerology/kabbalistic-strict/soul-urge'>, options?: CallOptions): ResultPromise<PostData<'/numerology/kabbalistic-strict/soul-urge'>>;
+    /** Lo Shu grid (POST /numerology/lo-shu-grid) */
+    loShuGrid(body: PostBody<'/numerology/lo-shu-grid'>, options?: CallOptions): ResultPromise<PostData<'/numerology/lo-shu-grid'>>;
+    /** Mobile number numerology (POST /numerology/mobile-number) */
+    mobileNumber(body: PostBody<'/numerology/mobile-number'>, options?: CallOptions): ResultPromise<PostData<'/numerology/mobile-number'>>;
+    /** Name correction (Chaldean and Cheiro) (POST /numerology/name-correction) */
+    nameCorrection(body: PostBody<'/numerology/name-correction'>, options?: CallOptions): ResultPromise<PostData<'/numerology/name-correction'>>;
     /** Balance (pythagorean) (POST /numerology/pythagorean/balance) */
     pythagoreanBalance(body: PostBody<'/numerology/pythagorean/balance'>, options?: CallOptions): ResultPromise<PostData<'/numerology/pythagorean/balance'>>;
     /** Birthday (pythagorean) (POST /numerology/pythagorean/birthday) */
@@ -847,6 +877,8 @@ export interface AstrowayNamespaces {
     vedicPinnacles(body: PostBody<'/numerology/vedic/pinnacles'>, options?: CallOptions): ResultPromise<PostData<'/numerology/vedic/pinnacles'>>;
     /** Soul Urge / Heart's Desire (vedic) (POST /numerology/vedic/soul-urge) */
     vedicSoulUrge(body: PostBody<'/numerology/vedic/soul-urge'>, options?: CallOptions): ResultPromise<PostData<'/numerology/vedic/soul-urge'>>;
+    /** Vehicle number numerology (POST /numerology/vehicle-number) */
+    vehicleNumber(body: PostBody<'/numerology/vehicle-number'>, options?: CallOptions): ResultPromise<PostData<'/numerology/vehicle-number'>>;
   };
   palmistry: {
     /** Fate Line (POST /palmistry/fate-line) */
@@ -1001,6 +1033,8 @@ export interface AstrowayNamespaces {
     timeline(body: PostBody<'/render/timeline'>, options?: CallOptions): ResultPromise<PostData<'/render/timeline'>>;
     /** Tri-Wheel (SVG) (POST /render/tri-wheel) */
     triWheel(body: PostBody<'/render/tri-wheel'>, options?: CallOptions): ResultPromise<PostData<'/render/tri-wheel'>>;
+    /** Vastu overlay SVG (POST /render/vastu) */
+    vastu(body: PostBody<'/render/vastu'>, options?: CallOptions): ResultPromise<PostData<'/render/vastu'>>;
     /** Vedic Wheel: East Indian (SVG) (POST /render/wheel-vedic-east) */
     wheelVedicEast(body: PostBody<'/render/wheel-vedic-east'>, options?: CallOptions): ResultPromise<PostData<'/render/wheel-vedic-east'>>;
     /** Vedic Wheel: North Indian (SVG) (POST /render/wheel-vedic-north) */
@@ -1021,12 +1055,16 @@ export interface AstrowayNamespaces {
     aiTransitNarrative(body: PostBody<'/reports/ai/transit-narrative'>, options?: CallOptions): ResultPromise<PostData<'/reports/ai/transit-narrative'>>;
     /** AI Year-Ahead Narrative (POST /reports/ai/year-ahead-narrative) */
     aiYearAheadNarrative(body: PostBody<'/reports/ai/year-ahead-narrative'>, options?: CallOptions): ResultPromise<PostData<'/reports/ai/year-ahead-narrative'>>;
+    /** Generate BaZi Report (PDF or HTML) (POST /reports/bazi) */
+    bazi(body: PostBody<'/reports/bazi'>, options?: CallOptions): ResultPromise<PostData<'/reports/bazi'>>;
     /** Generate Business Astrology Report (PDF or HTML) (POST /reports/business) */
     business(body: PostBody<'/reports/business'>, options?: CallOptions): ResultPromise<PostData<'/reports/business'>>;
     /** Generate Career Compass Report (PDF or HTML) (POST /reports/career) */
     career(body: PostBody<'/reports/career'>, options?: CallOptions): ResultPromise<PostData<'/reports/career'>>;
     /** Generate Child Astrology Report (PDF or HTML) (POST /reports/child) */
     child(body: PostBody<'/reports/child'>, options?: CallOptions): ResultPromise<PostData<'/reports/child'>>;
+    /** Generate Chinese Year Forecast (PDF or HTML) (POST /reports/chinese-year) */
+    chineseYear(body: PostBody<'/reports/chinese-year'>, options?: CallOptions): ResultPromise<PostData<'/reports/chinese-year'>>;
     /** Generate Gemstone Report (PDF or HTML) (POST /reports/gemstone) */
     gemstone(body: PostBody<'/reports/gemstone'>, options?: CallOptions): ResultPromise<PostData<'/reports/gemstone'>>;
     /** Generate Report: Unified Dispatcher (V2) (POST /reports/generate) */
@@ -1035,6 +1073,8 @@ export interface AstrowayNamespaces {
     historyGet(options?: CallOptions): ResultPromise<GetData<'/reports/history'>>;
     /** Generate Human Design Report (PDF or HTML) (POST /reports/human-design) */
     humanDesign(body: PostBody<'/reports/human-design'>, options?: CallOptions): ResultPromise<PostData<'/reports/human-design'>>;
+    /** Generate Kundli Matching Report (PDF or HTML) (POST /reports/kundli-matching) */
+    kundliMatching(body: PostBody<'/reports/kundli-matching'>, options?: CallOptions): ResultPromise<PostData<'/reports/kundli-matching'>>;
     /** Generate Lal Kitab Report (PDF or HTML) (POST /reports/lal-kitab) */
     lalKitab(body: PostBody<'/reports/lal-kitab'>, options?: CallOptions): ResultPromise<PostData<'/reports/lal-kitab'>>;
     /** Generate Love Report (PDF or HTML) (POST /reports/love) */
@@ -1045,6 +1085,8 @@ export interface AstrowayNamespaces {
     muhurta(body: PostBody<'/reports/muhurta'>, options?: CallOptions): ResultPromise<PostData<'/reports/muhurta'>>;
     /** Generate Natal Report (PDF or HTML) (POST /reports/natal) */
     natal(body: PostBody<'/reports/natal'>, options?: CallOptions): ResultPromise<PostData<'/reports/natal'>>;
+    /** Generate Numerology Report (PDF or HTML) (POST /reports/numerology) */
+    numerology(body: PostBody<'/reports/numerology'>, options?: CallOptions): ResultPromise<PostData<'/reports/numerology'>>;
     /** Generate Relocation Report (PDF or HTML) (POST /reports/relocation) */
     relocation(body: PostBody<'/reports/relocation'>, options?: CallOptions): ResultPromise<PostData<'/reports/relocation'>>;
     /** Generate Stellaforge Birth-Chart Poster (PDF or HTML) (POST /reports/stellaforge) */
@@ -1055,6 +1097,8 @@ export interface AstrowayNamespaces {
     tarot(body: PostBody<'/reports/tarot'>, options?: CallOptions): ResultPromise<PostData<'/reports/tarot'>>;
     /** Generate Year-Ahead Transit (PDF or HTML) (POST /reports/transit-yearly) */
     transitYearly(body: PostBody<'/reports/transit-yearly'>, options?: CallOptions): ResultPromise<PostData<'/reports/transit-yearly'>>;
+    /** Generate Vastu Report (PDF or HTML) (POST /reports/vastu) */
+    vastu(body: PostBody<'/reports/vastu'>, options?: CallOptions): ResultPromise<PostData<'/reports/vastu'>>;
     /** Generate Vedic Kundli (PDF or HTML) (POST /reports/vedic-kundli) */
     vedicKundli(body: PostBody<'/reports/vedic-kundli'>, options?: CallOptions): ResultPromise<PostData<'/reports/vedic-kundli'>>;
   };
@@ -1063,10 +1107,16 @@ export interface AstrowayNamespaces {
     compute(body: PostBody<'/retrograde-periods'>, options?: CallOptions): ResultPromise<PostData<'/retrograde-periods'>>;
   };
   runes: {
+    /** Bind Rune (POST /runes/bind-rune) */
+    bindRune(body: PostBody<'/runes/bind-rune'>, options?: CallOptions): ResultPromise<PostData<'/runes/bind-rune'>>;
     /** Rune by Zodiac (POST /runes/by-zodiac) */
     byZodiac(body: PostBody<'/runes/by-zodiac'>, options?: CallOptions): ResultPromise<PostData<'/runes/by-zodiac'>>;
+    /** Runic Calendar (runstaff) (POST /runes/calendar) */
+    calendar(body: PostBody<'/runes/calendar'>, options?: CallOptions): ResultPromise<PostData<'/runes/calendar'>>;
     /** Elder Futhark List (POST /runes) */
     compute(body: PostBody<'/runes'>, options?: CallOptions): ResultPromise<PostData<'/runes'>>;
+    /** Five-Rune Cross (POST /runes/five) */
+    five(body: PostBody<'/runes/five'>, options?: CallOptions): ResultPromise<PostData<'/runes/five'>>;
     /** 9-Rune Cast (POST /runes/nine) */
     nine(body: PostBody<'/runes/nine'>, options?: CallOptions): ResultPromise<PostData<'/runes/nine'>>;
     /** Single Rune Draw (POST /runes/single) */
@@ -1133,12 +1183,16 @@ export interface AstrowayNamespaces {
     decksGet(options?: CallOptions): ResultPromise<GetData<'/tarot/decks'>>;
     /** Lenormand: All Cards (GET /tarot/lenormand/cards) */
     lenormandCardsGet(options?: CallOptions): ResultPromise<GetData<'/tarot/lenormand/cards'>>;
+    /** Lenormand: Pair Combination (POST /tarot/lenormand/combination) */
+    lenormandCombination(body: PostBody<'/tarot/lenormand/combination'>, options?: CallOptions): ResultPromise<PostData<'/tarot/lenormand/combination'>>;
     /** Lenormand: Daily Cards (POST /tarot/lenormand/daily) */
     lenormandDaily(body: PostBody<'/tarot/lenormand/daily'>, options?: CallOptions): ResultPromise<PostData<'/tarot/lenormand/daily'>>;
     /** Lenormand: 9-Card Square (POST /tarot/lenormand/draw/9-card-square) */
     lenormandDraw9CardSquare(body: PostBody<'/tarot/lenormand/draw/9-card-square'>, options?: CallOptions): ResultPromise<PostData<'/tarot/lenormand/draw/9-card-square'>>;
     /** Lenormand: Celtic Cross (POST /tarot/lenormand/draw/celtic-cross-lenormand) */
     lenormandDrawCelticCrossLenormand(body: PostBody<'/tarot/lenormand/draw/celtic-cross-lenormand'>, options?: CallOptions): ResultPromise<PostData<'/tarot/lenormand/draw/celtic-cross-lenormand'>>;
+    /** Lenormand: Custom Line (POST /tarot/lenormand/draw/custom) */
+    lenormandDrawCustom(body: PostBody<'/tarot/lenormand/draw/custom'>, options?: CallOptions): ResultPromise<PostData<'/tarot/lenormand/draw/custom'>>;
     /** Lenormand: Grand Tableau (POST /tarot/lenormand/draw/grand-tableau) */
     lenormandDrawGrandTableau(body: PostBody<'/tarot/lenormand/draw/grand-tableau'>, options?: CallOptions): ResultPromise<PostData<'/tarot/lenormand/draw/grand-tableau'>>;
     /** Lenormand: Line of Five (POST /tarot/lenormand/draw/line-of-five) */
@@ -1163,6 +1217,8 @@ export interface AstrowayNamespaces {
     marseilleDrawCelticCross(body: PostBody<'/tarot/marseille/draw/celtic-cross'>, options?: CallOptions): ResultPromise<PostData<'/tarot/marseille/draw/celtic-cross'>>;
     /** Marseille: Tirage Réduit (Jodorowsky Reduced Cross) (POST /tarot/marseille/draw/cross) */
     marseilleDrawCross(body: PostBody<'/tarot/marseille/draw/cross'>, options?: CallOptions): ResultPromise<PostData<'/tarot/marseille/draw/cross'>>;
+    /** Marseille: Custom Spread (POST /tarot/marseille/draw/custom) */
+    marseilleDrawCustom(body: PostBody<'/tarot/marseille/draw/custom'>, options?: CallOptions): ResultPromise<PostData<'/tarot/marseille/draw/custom'>>;
     /** Marseille: Yes/No (POST /tarot/marseille/draw/decision) */
     marseilleDrawDecision(body: PostBody<'/tarot/marseille/draw/decision'>, options?: CallOptions): ResultPromise<PostData<'/tarot/marseille/draw/decision'>>;
     /** Marseille: Tirage du Héros (Hero's Journey) (POST /tarot/marseille/draw/hero) */
@@ -1207,6 +1263,8 @@ export interface AstrowayNamespaces {
     riderWaiteDrawCelticCross(body: PostBody<'/tarot/rider-waite/draw/celtic-cross'>, options?: CallOptions): ResultPromise<PostData<'/tarot/rider-waite/draw/celtic-cross'>>;
     /** RWS: Chakra (POST /tarot/rider-waite/draw/chakra) */
     riderWaiteDrawChakra(body: PostBody<'/tarot/rider-waite/draw/chakra'>, options?: CallOptions): ResultPromise<PostData<'/tarot/rider-waite/draw/chakra'>>;
+    /** RWS: Custom Spread (POST /tarot/rider-waite/draw/custom) */
+    riderWaiteDrawCustom(body: PostBody<'/tarot/rider-waite/draw/custom'>, options?: CallOptions): ResultPromise<PostData<'/tarot/rider-waite/draw/custom'>>;
     /** RWS: Yes/No (POST /tarot/rider-waite/draw/decision) */
     riderWaiteDrawDecision(body: PostBody<'/tarot/rider-waite/draw/decision'>, options?: CallOptions): ResultPromise<PostData<'/tarot/rider-waite/draw/decision'>>;
     /** RWS: Horseshoe (POST /tarot/rider-waite/draw/horseshoe) */
@@ -1266,21 +1324,69 @@ export interface AstrowayNamespaces {
     /** Supported languages (GET /translate/languages) */
     languagesGet(options?: CallOptions): ResultPromise<GetData<'/translate/languages'>>;
   };
+  vastu: {
+    /** The eight directions (POST /vastu/directions) */
+    directions(body: PostBody<'/vastu/directions'>, options?: CallOptions): ResultPromise<PostData<'/vastu/directions'>>;
+    /** Main door pada and its result (POST /vastu/entrance) */
+    entrance(body: PostBody<'/vastu/entrance'>, options?: CallOptions): ResultPromise<PostData<'/vastu/entrance'>>;
+    /** Vastu Purusha Mandala (81 padas) (POST /vastu/mandala) */
+    mandala(body: PostBody<'/vastu/mandala'>, options?: CallOptions): ResultPromise<PostData<'/vastu/mandala'>>;
+    /** Floor plan to verdicts (POST /vastu/plan) */
+    plan(body: PostBody<'/vastu/plan'>, options?: CallOptions): ResultPromise<PostData<'/vastu/plan'>>;
+    /** Room placement and score (POST /vastu/rooms) */
+    rooms(body: PostBody<'/vastu/rooms'>, options?: CallOptions): ResultPromise<PostData<'/vastu/rooms'>>;
+    /** The 8, 16 or 32 zones (POST /vastu/zones) */
+    zones(body: PostBody<'/vastu/zones'>, options?: CallOptions): ResultPromise<PostData<'/vastu/zones'>>;
+  };
   vedic: {
+    /** Ashtakavarga: Prastara (contributor table) (POST /vedic/ashtakavarga/prastara) */
+    ashtakavargaPrastara(body: PostBody<'/vedic/ashtakavarga/prastara'>, options?: CallOptions): ResultPromise<PostData<'/vedic/ashtakavarga/prastara'>>;
+    /** Ashtakavarga: Trikona and Ekadhipatya shodhana, pinda (POST /vedic/ashtakavarga/shodhana) */
+    ashtakavargaShodhana(body: PostBody<'/vedic/ashtakavarga/shodhana'>, options?: CallOptions): ResultPromise<PostData<'/vedic/ashtakavarga/shodhana'>>;
     /** Bhava Bala: house strength (POST /vedic/bhavabala) */
     bhavabala(body: PostBody<'/vedic/bhavabala'>, options?: CallOptions): ResultPromise<PostData<'/vedic/bhavabala'>>;
+    /** Hindu calendar: festivals for a year and place (POST /vedic/calendar/festivals) */
+    calendarFestivals(body: PostBody<'/vedic/calendar/festivals'>, options?: CallOptions): ResultPromise<PostData<'/vedic/calendar/festivals'>>;
+    /** Hindu calendar: lunar months, adhika and kshaya, eras (POST /vedic/calendar/months) */
+    calendarMonths(body: PostBody<'/vedic/calendar/months'>, options?: CallOptions): ResultPromise<PostData<'/vedic/calendar/months'>>;
+    /** Regional calendar: convert a Gregorian date (POST /vedic/calendar/regional/date) */
+    calendarRegionalDate(body: PostBody<'/vedic/calendar/regional/date'>, options?: CallOptions): ResultPromise<PostData<'/vedic/calendar/regional/date'>>;
+    /** Regional calendar: month boundaries for a year (POST /vedic/calendar/regional/months) */
+    calendarRegionalMonths(body: PostBody<'/vedic/calendar/regional/months'>, options?: CallOptions): ResultPromise<PostData<'/vedic/calendar/regional/months'>>;
+    /** Hindu calendar: vrats (Ekadashi with parana, Pradosh, Sankashti, Purnima, Amavasya, Masik Shivaratri) (POST /vedic/calendar/vrats) */
+    calendarVrats(body: PostBody<'/vedic/calendar/vrats'>, options?: CallOptions): ResultPromise<PostData<'/vedic/calendar/vrats'>>;
     /** Compatibility: Ashtakoot Guna Milan (8-fold 36-point) (POST /vedic/compatibility/ashtakoot) */
     compatibilityAshtakoot(body: PostBody<'/vedic/compatibility/ashtakoot'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/ashtakoot'>>;
     /** Compatibility: Bhrigu-match (7H placement) (POST /vedic/compatibility/bhrigu-match) */
     compatibilityBhriguMatch(body: PostBody<'/vedic/compatibility/bhrigu-match'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/bhrigu-match'>>;
+    /** Compatibility: bulk matching (1 against up to 100) (POST /vedic/compatibility/bulk) */
+    compatibilityBulk(body: PostBody<'/vedic/compatibility/bulk'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/bulk'>>;
+    /** Compatibility: unified couple report (POST /vedic/compatibility/couple-report) */
+    compatibilityCoupleReport(body: PostBody<'/vedic/compatibility/couple-report'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/couple-report'>>;
+    /** Compatibility: Dasha (concurrent Vimshottari) (POST /vedic/compatibility/dasha) */
+    compatibilityDasha(body: PostBody<'/vedic/compatibility/dasha'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/dasha'>>;
     /** Compatibility: Dashakoota (10-fold 39-point) (POST /vedic/compatibility/dashakoota) */
     compatibilityDashakoota(body: PostBody<'/vedic/compatibility/dashakoota'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/dashakoota'>>;
+    /** Compatibility: dosha cancellation (Mangal, Nadi, Bhakoot) (POST /vedic/compatibility/dosha-cancellation) */
+    compatibilityDoshaCancellation(body: PostBody<'/vedic/compatibility/dosha-cancellation'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/dosha-cancellation'>>;
     /** Compatibility: Parashara full report (POST /vedic/compatibility/full) */
     compatibilityFull(body: PostBody<'/vedic/compatibility/full'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/full'>>;
     /** Compatibility: Mangal-match (Manglik between partners) (POST /vedic/compatibility/mangal-match) */
     compatibilityMangalMatch(body: PostBody<'/vedic/compatibility/mangal-match'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/mangal-match'>>;
     /** Compatibility: Manglik check (single chart) (POST /vedic/compatibility/manglik-check) */
     compatibilityManglikCheck(body: PostBody<'/vedic/compatibility/manglik-check'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/manglik-check'>>;
+    /** Compatibility: Navamsa (D9) (POST /vedic/compatibility/navamsa) */
+    compatibilityNavamsa(body: PostBody<'/vedic/compatibility/navamsa'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/navamsa'>>;
+    /** Porutham: South Indian 10 factors (POST /vedic/compatibility/porutham) */
+    compatibilityPorutham(body: PostBody<'/vedic/compatibility/porutham'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/porutham'>>;
+    /** Porutham: Mahendram (POST /vedic/compatibility/porutham/mahendra) */
+    compatibilityPoruthamMahendra(body: PostBody<'/vedic/compatibility/porutham/mahendra'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/porutham/mahendra'>>;
+    /** Porutham: Rajju (POST /vedic/compatibility/porutham/rajju) */
+    compatibilityPoruthamRajju(body: PostBody<'/vedic/compatibility/porutham/rajju'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/porutham/rajju'>>;
+    /** Porutham: Stree Deergham (POST /vedic/compatibility/porutham/stree-deergha) */
+    compatibilityPoruthamStreeDeergha(body: PostBody<'/vedic/compatibility/porutham/stree-deergha'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/porutham/stree-deergha'>>;
+    /** Porutham: Vedhai (POST /vedic/compatibility/porutham/vedha) */
+    compatibilityPoruthamVedha(body: PostBody<'/vedic/compatibility/porutham/vedha'>, options?: CallOptions): ResultPromise<PostData<'/vedic/compatibility/porutham/vedha'>>;
     /** Dashas: Ashtottari Antardasha (POST /vedic/dashas/ashtottari/antar) */
     dashasAshtottariAntar(body: PostBody<'/vedic/dashas/ashtottari/antar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/ashtottari/antar'>>;
     /** Dashas: Ashtottari Mahadasha (POST /vedic/dashas/ashtottari/maha) */
@@ -1301,6 +1407,16 @@ export interface AstrowayNamespaces {
     dashasCharaPratyantar(body: PostBody<'/vedic/dashas/chara/pratyantar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/chara/pratyantar'>>;
     /** Dashas: Chara Sookshmadasha (POST /vedic/dashas/chara/sookshma) */
     dashasCharaSookshma(body: PostBody<'/vedic/dashas/chara/sookshma'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/chara/sookshma'>>;
+    /** Dashas: Dwadashottari Antardasha (POST /vedic/dashas/dwadashottari/antar) */
+    dashasDwadashottariAntar(body: PostBody<'/vedic/dashas/dwadashottari/antar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/dwadashottari/antar'>>;
+    /** Dashas: Dwadashottari Mahadasha (POST /vedic/dashas/dwadashottari/maha) */
+    dashasDwadashottariMaha(body: PostBody<'/vedic/dashas/dwadashottari/maha'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/dwadashottari/maha'>>;
+    /** Dashas: Dwadashottari Pranadasha (POST /vedic/dashas/dwadashottari/prana) */
+    dashasDwadashottariPrana(body: PostBody<'/vedic/dashas/dwadashottari/prana'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/dwadashottari/prana'>>;
+    /** Dashas: Dwadashottari Pratyantardasha (POST /vedic/dashas/dwadashottari/pratyantar) */
+    dashasDwadashottariPratyantar(body: PostBody<'/vedic/dashas/dwadashottari/pratyantar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/dwadashottari/pratyantar'>>;
+    /** Dashas: Dwadashottari Sookshmadasha (POST /vedic/dashas/dwadashottari/sookshma) */
+    dashasDwadashottariSookshma(body: PostBody<'/vedic/dashas/dwadashottari/sookshma'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/dwadashottari/sookshma'>>;
     /** Dashas: Kalachakra Antardasha (POST /vedic/dashas/kalachakra/antar) */
     dashasKalachakraAntar(body: PostBody<'/vedic/dashas/kalachakra/antar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/kalachakra/antar'>>;
     /** Dashas: Kalachakra Mahadasha (POST /vedic/dashas/kalachakra/maha) */
@@ -1311,6 +1427,16 @@ export interface AstrowayNamespaces {
     dashasKalachakraPratyantar(body: PostBody<'/vedic/dashas/kalachakra/pratyantar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/kalachakra/pratyantar'>>;
     /** Dashas: Kalachakra Sookshmadasha (POST /vedic/dashas/kalachakra/sookshma) */
     dashasKalachakraSookshma(body: PostBody<'/vedic/dashas/kalachakra/sookshma'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/kalachakra/sookshma'>>;
+    /** Dashas: Panchottari Antardasha (POST /vedic/dashas/panchottari/antar) */
+    dashasPanchottariAntar(body: PostBody<'/vedic/dashas/panchottari/antar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/panchottari/antar'>>;
+    /** Dashas: Panchottari Mahadasha (POST /vedic/dashas/panchottari/maha) */
+    dashasPanchottariMaha(body: PostBody<'/vedic/dashas/panchottari/maha'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/panchottari/maha'>>;
+    /** Dashas: Panchottari Pranadasha (POST /vedic/dashas/panchottari/prana) */
+    dashasPanchottariPrana(body: PostBody<'/vedic/dashas/panchottari/prana'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/panchottari/prana'>>;
+    /** Dashas: Panchottari Pratyantardasha (POST /vedic/dashas/panchottari/pratyantar) */
+    dashasPanchottariPratyantar(body: PostBody<'/vedic/dashas/panchottari/pratyantar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/panchottari/pratyantar'>>;
+    /** Dashas: Panchottari Sookshmadasha (POST /vedic/dashas/panchottari/sookshma) */
+    dashasPanchottariSookshma(body: PostBody<'/vedic/dashas/panchottari/sookshma'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/panchottari/sookshma'>>;
     /** Dashas: Shatabdika Antardasha (POST /vedic/dashas/shatabdika/antar) */
     dashasShatabdikaAntar(body: PostBody<'/vedic/dashas/shatabdika/antar'>, options?: CallOptions): ResultPromise<PostData<'/vedic/dashas/shatabdika/antar'>>;
     /** Dashas: Shatabdika Mahadasha (POST /vedic/dashas/shatabdika/maha) */
@@ -1459,7 +1585,7 @@ export interface AstrowayNamespaces {
     kpPlanetCuspalPosition(body: PostBody<'/vedic/kp/planet-cuspal-position'>, options?: CallOptions): ResultPromise<PostData<'/vedic/kp/planet-cuspal-position'>>;
     /** KP: Ruling Planets (POST /vedic/kp/ruling-planets) */
     kpRulingPlanets(body: PostBody<'/vedic/kp/ruling-planets'>, options?: CallOptions): ResultPromise<PostData<'/vedic/kp/ruling-planets'>>;
-    /** KP: Significators (primary/secondary/tertiary) (POST /vedic/kp/significators) */
+    /** KP: Significators (four levels) (POST /vedic/kp/significators) */
     kpSignificators(body: PostBody<'/vedic/kp/significators'>, options?: CallOptions): ResultPromise<PostData<'/vedic/kp/significators'>>;
     /** KP: Sub-lords (cusps + planets) (POST /vedic/kp/sub-lords) */
     kpSubLords(body: PostBody<'/vedic/kp/sub-lords'>, options?: CallOptions): ResultPromise<PostData<'/vedic/kp/sub-lords'>>;
@@ -1505,6 +1631,8 @@ export interface AstrowayNamespaces {
     muhuratJourneyLong(body: PostBody<'/vedic/muhurat/journey-long'>, options?: CallOptions): ResultPromise<PostData<'/vedic/muhurat/journey-long'>>;
     /** Muhurat: Marriage (Vivah) (POST /vedic/muhurat/marriage) */
     muhuratMarriage(body: PostBody<'/vedic/muhurat/marriage'>, options?: CallOptions): ResultPromise<PostData<'/vedic/muhurat/marriage'>>;
+    /** Muhurat: month view for one ceremony (POST /vedic/muhurat/month) */
+    muhuratMonth(body: PostBody<'/vedic/muhurat/month'>, options?: CallOptions): ResultPromise<PostData<'/vedic/muhurat/month'>>;
     /** Muhurat: Name change (POST /vedic/muhurat/name-change) */
     muhuratNameChange(body: PostBody<'/vedic/muhurat/name-change'>, options?: CallOptions): ResultPromise<PostData<'/vedic/muhurat/name-change'>>;
     /** Muhurat: Naming ceremony (Namkaran) (POST /vedic/muhurat/naming-ceremony) */
@@ -1517,22 +1645,52 @@ export interface AstrowayNamespaces {
     muhuratTravel(body: PostBody<'/vedic/muhurat/travel'>, options?: CallOptions): ResultPromise<PostData<'/vedic/muhurat/travel'>>;
     /** Muhurat: Vehicle purchase (POST /vedic/muhurat/vehicle-purchase) */
     muhuratVehiclePurchase(body: PostBody<'/vedic/muhurat/vehicle-purchase'>, options?: CallOptions): ResultPromise<PostData<'/vedic/muhurat/vehicle-purchase'>>;
+    /** Panchang: Chandra Bala for a person (POST /vedic/panchang/chandra-bala) */
+    panchangChandraBala(body: PostBody<'/vedic/panchang/chandra-bala'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/chandra-bala'>>;
+    /** Panchang: Chandrashtama for a person (POST /vedic/panchang/chandrashtama) */
+    panchangChandrashtama(body: PostBody<'/vedic/panchang/chandrashtama'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/chandrashtama'>>;
+    /** Panchang: Chandrashtama of the day (POST /vedic/panchang/chandrashtama/day) */
+    panchangChandrashtamaDay(body: PostBody<'/vedic/panchang/chandrashtama/day'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/chandrashtama/day'>>;
     /** Panchang: Choghadia (POST /vedic/panchang/choghadia) */
     panchangChoghadia(body: PostBody<'/vedic/panchang/choghadia'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/choghadia'>>;
+    /** Panchang: Disha Shool (POST /vedic/panchang/disha-shool) */
+    panchangDishaShool(body: PostBody<'/vedic/panchang/disha-shool'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/disha-shool'>>;
     /** Panchang: full (POST /vedic/panchang/full) */
     panchangFull(body: PostBody<'/vedic/panchang/full'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/full'>>;
+    /** Panchang: Gowri Panchangam (Gowri Nalla Neram) (POST /vedic/panchang/gowri) */
+    panchangGowri(body: PostBody<'/vedic/panchang/gowri'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/gowri'>>;
     /** Panchang: Hora (POST /vedic/panchang/hora) */
     panchangHora(body: PostBody<'/vedic/panchang/hora'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/hora'>>;
     /** Panchang: Karana (POST /vedic/panchang/karana) */
     panchangKarana(body: PostBody<'/vedic/panchang/karana'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/karana'>>;
     /** Panchang: Nakshatra of Day (POST /vedic/panchang/nakshatra-of-day) */
     panchangNakshatraOfDay(body: PostBody<'/vedic/panchang/nakshatra-of-day'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/nakshatra-of-day'>>;
+    /** Panchang: Pancha Pakshi (five birds) (POST /vedic/panchang/pancha-pakshi) */
+    panchangPanchaPakshi(body: PostBody<'/vedic/panchang/pancha-pakshi'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/pancha-pakshi'>>;
     /** Panchang: Rahu Kaal block (POST /vedic/panchang/rahu-kaal) */
     panchangRahuKaal(body: PostBody<'/vedic/panchang/rahu-kaal'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/rahu-kaal'>>;
+    /** Panchang: Tara Bala for a person (POST /vedic/panchang/tara-bala) */
+    panchangTaraBala(body: PostBody<'/vedic/panchang/tara-bala'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/tara-bala'>>;
     /** Panchang: Tithi (POST /vedic/panchang/tithi) */
     panchangTithi(body: PostBody<'/vedic/panchang/tithi'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/tithi'>>;
     /** Panchang: Yoga (POST /vedic/panchang/yoga) */
     panchangYoga(body: PostBody<'/vedic/panchang/yoga'>, options?: CallOptions): ResultPromise<PostData<'/vedic/panchang/yoga'>>;
+    /** Prashna: yes/no indicators (POST /vedic/prashna/analysis) */
+    prashnaAnalysis(body: PostBody<'/vedic/prashna/analysis'>, options?: CallOptions): ResultPromise<PostData<'/vedic/prashna/analysis'>>;
+    /** Prashna: chart of the question (POST /vedic/prashna/chart) */
+    prashnaChart(body: PostBody<'/vedic/prashna/chart'>, options?: CallOptions): ResultPromise<PostData<'/vedic/prashna/chart'>>;
+    /** Prashna: number to sign (POST /vedic/prashna/number) */
+    prashnaNumber(body: PostBody<'/vedic/prashna/number'>, options?: CallOptions): ResultPromise<PostData<'/vedic/prashna/number'>>;
+    /** Remedies for one dosha (GET /vedic/remedies/by-dosha) */
+    remediesByDoshaGet(query?: GetQuery<'/vedic/remedies/by-dosha'>, options?: CallOptions): ResultPromise<GetData<'/vedic/remedies/by-dosha'>>;
+    /** Remedies for one graha (GET /vedic/remedies/by-graha) */
+    remediesByGrahaGet(query?: GetQuery<'/vedic/remedies/by-graha'>, options?: CallOptions): ResultPromise<GetData<'/vedic/remedies/by-graha'>>;
+    /** Remedies of one type (GET /vedic/remedies/by-type) */
+    remediesByTypeGet(query?: GetQuery<'/vedic/remedies/by-type'>, options?: CallOptions): ResultPromise<GetData<'/vedic/remedies/by-type'>>;
+    /** Remedies catalogue (upaya) (GET /vedic/remedies/catalogue) */
+    remediesCatalogueGet(query?: GetQuery<'/vedic/remedies/catalogue'>, options?: CallOptions): ResultPromise<GetData<'/vedic/remedies/catalogue'>>;
+    /** Remedies for a birth chart (POST /vedic/remedies/chart) */
+    remediesChart(body: PostBody<'/vedic/remedies/chart'>, options?: CallOptions): ResultPromise<PostData<'/vedic/remedies/chart'>>;
     /** Shadbala: Cheshta (motional) (POST /vedic/shadbala/cheshta) */
     shadbalaCheshta(body: PostBody<'/vedic/shadbala/cheshta'>, options?: CallOptions): ResultPromise<PostData<'/vedic/shadbala/cheshta'>>;
     /** Shadbala: Dig (directional) (POST /vedic/shadbala/dig) */
@@ -1541,12 +1699,30 @@ export interface AstrowayNamespaces {
     shadbalaDrik(body: PostBody<'/vedic/shadbala/drik'>, options?: CallOptions): ResultPromise<PostData<'/vedic/shadbala/drik'>>;
     /** Shadbala: full summary (POST /vedic/shadbala/full) */
     shadbalaFull(body: PostBody<'/vedic/shadbala/full'>, options?: CallOptions): ResultPromise<PostData<'/vedic/shadbala/full'>>;
+    /** Shadbala: Ishta and Kashta phala (POST /vedic/shadbala/ishta-kashta) */
+    shadbalaIshtaKashta(body: PostBody<'/vedic/shadbala/ishta-kashta'>, options?: CallOptions): ResultPromise<PostData<'/vedic/shadbala/ishta-kashta'>>;
     /** Shadbala: Kala (temporal) (POST /vedic/shadbala/kala) */
     shadbalaKala(body: PostBody<'/vedic/shadbala/kala'>, options?: CallOptions): ResultPromise<PostData<'/vedic/shadbala/kala'>>;
     /** Shadbala: Naisargika (natural) (POST /vedic/shadbala/naisargika) */
     shadbalaNaisargika(body: PostBody<'/vedic/shadbala/naisargika'>, options?: CallOptions): ResultPromise<PostData<'/vedic/shadbala/naisargika'>>;
     /** Shadbala: Sthana (positional) (POST /vedic/shadbala/sthana) */
     shadbalaSthana(body: PostBody<'/vedic/shadbala/sthana'>, options?: CallOptions): ResultPromise<PostData<'/vedic/shadbala/sthana'>>;
+    /** Life-area timing: all areas (POST /vedic/timing/all) */
+    timingAll(body: PostBody<'/vedic/timing/all'>, options?: CallOptions): ResultPromise<PostData<'/vedic/timing/all'>>;
+    /** Life-area timing: career (POST /vedic/timing/career) */
+    timingCareer(body: PostBody<'/vedic/timing/career'>, options?: CallOptions): ResultPromise<PostData<'/vedic/timing/career'>>;
+    /** Life-area timing: children (POST /vedic/timing/children) */
+    timingChildren(body: PostBody<'/vedic/timing/children'>, options?: CallOptions): ResultPromise<PostData<'/vedic/timing/children'>>;
+    /** Life-area timing: education (POST /vedic/timing/education) */
+    timingEducation(body: PostBody<'/vedic/timing/education'>, options?: CallOptions): ResultPromise<PostData<'/vedic/timing/education'>>;
+    /** Life-area timing: foreign travel and settlement (POST /vedic/timing/foreign) */
+    timingForeign(body: PostBody<'/vedic/timing/foreign'>, options?: CallOptions): ResultPromise<PostData<'/vedic/timing/foreign'>>;
+    /** Life-area timing: marriage (POST /vedic/timing/marriage) */
+    timingMarriage(body: PostBody<'/vedic/timing/marriage'>, options?: CallOptions): ResultPromise<PostData<'/vedic/timing/marriage'>>;
+    /** Life-area timing: property and vehicles (POST /vedic/timing/property) */
+    timingProperty(body: PostBody<'/vedic/timing/property'>, options?: CallOptions): ResultPromise<PostData<'/vedic/timing/property'>>;
+    /** Upagrahas: Dhuma to Upaketu, Kala to Gulika, Mandi (POST /vedic/upagrahas) */
+    upagrahas(body: PostBody<'/vedic/upagrahas'>, options?: CallOptions): ResultPromise<PostData<'/vedic/upagrahas'>>;
     /** Varga D1: Rashi (POST /vedic/varga/D1) */
     vargaD1(body: PostBody<'/vedic/varga/D1'>, options?: CallOptions): ResultPromise<PostData<'/vedic/varga/D1'>>;
     /** Varga D10: Dasamsa (POST /vedic/varga/D10) */
@@ -1599,6 +1775,8 @@ export interface AstrowayNamespaces {
     yogasJaiminiViparita(body: PostBody<'/vedic/yogas/jaimini/viparita'>, options?: CallOptions): ResultPromise<PostData<'/vedic/yogas/jaimini/viparita'>>;
     /** Yogas: Adhi (POST /vedic/yogas/parashara/adhi) */
     yogasParasharaAdhi(body: PostBody<'/vedic/yogas/parashara/adhi'>, options?: CallOptions): ResultPromise<PostData<'/vedic/yogas/parashara/adhi'>>;
+    /** Yogas: Chandra (Sunapha, Anapha, Durudhara, Kemadruma) (POST /vedic/yogas/parashara/chandra) */
+    yogasParasharaChandra(body: PostBody<'/vedic/yogas/parashara/chandra'>, options?: CallOptions): ResultPromise<PostData<'/vedic/yogas/parashara/chandra'>>;
     /** Yogas: Dhana (wealth) (POST /vedic/yogas/parashara/dhana) */
     yogasParasharaDhana(body: PostBody<'/vedic/yogas/parashara/dhana'>, options?: CallOptions): ResultPromise<PostData<'/vedic/yogas/parashara/dhana'>>;
     /** Yogas: Dharma-Karmadhipati (POST /vedic/yogas/parashara/dharma-karmadhipati) */
@@ -1611,6 +1789,8 @@ export interface AstrowayNamespaces {
     yogasParasharaPanchaMahapurusha(body: PostBody<'/vedic/yogas/parashara/pancha-mahapurusha'>, options?: CallOptions): ResultPromise<PostData<'/vedic/yogas/parashara/pancha-mahapurusha'>>;
     /** Yogas: Raja (royal) (POST /vedic/yogas/parashara/raja) */
     yogasParasharaRaja(body: PostBody<'/vedic/yogas/parashara/raja'>, options?: CallOptions): ResultPromise<PostData<'/vedic/yogas/parashara/raja'>>;
+    /** Yogas: Surya (Vesi, Vasi, Ubhayachari) (POST /vedic/yogas/parashara/surya) */
+    yogasParasharaSurya(body: PostBody<'/vedic/yogas/parashara/surya'>, options?: CallOptions): ResultPromise<PostData<'/vedic/yogas/parashara/surya'>>;
   };
   vedicDivisional: {
     /** Vedic Divisional Chart (DEPRECATED: use /vedic/varga/{D}<*>) (POST /vedic-divisional) */
@@ -1645,6 +1825,10 @@ export interface AstrowayNamespaces {
   wellness: {
     /** Biorhythm (JSON) (POST /wellness/biorhythm) */
     biorhythm(body: PostBody<'/wellness/biorhythm'>, options?: CallOptions): ResultPromise<PostData<'/wellness/biorhythm'>>;
+    /** Biorhythm Best Days (POST /wellness/biorhythm/best-days) */
+    biorhythmBestDays(body: PostBody<'/wellness/biorhythm/best-days'>, options?: CallOptions): ResultPromise<PostData<'/wellness/biorhythm/best-days'>>;
+    /** Biorhythm Compatibility (POST /wellness/biorhythm/compatibility) */
+    biorhythmCompatibility(body: PostBody<'/wellness/biorhythm/compatibility'>, options?: CallOptions): ResultPromise<PostData<'/wellness/biorhythm/compatibility'>>;
     /** Healing Crystals by Sign (POST /wellness/crystals) */
     crystals(body: PostBody<'/wellness/crystals'>, options?: CallOptions): ResultPromise<PostData<'/wellness/crystals'>>;
     /** Wellness Cycle Milestones (POST /wellness/cycle) */
@@ -1932,6 +2116,7 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       crystalsRecommend: (body, options) => call<'/esoteric/crystals/recommend', PostData<'/esoteric/crystals/recommend'>>('/esoteric/crystals/recommend', body, options),
       dreamsDecode: (body, options) => call<'/esoteric/dreams/decode', PostData<'/esoteric/dreams/decode'>>('/esoteric/dreams/decode', body, options),
       dreamsGet: (options) => callGet<'/esoteric/dreams', GetData<'/esoteric/dreams'>>('/esoteric/dreams', undefined, options),
+      dreamsJournal: (body, options) => call<'/esoteric/dreams/journal', PostData<'/esoteric/dreams/journal'>>('/esoteric/dreams/journal', body, options),
       dreamsRecurringThemesGet: (options) => callGet<'/esoteric/dreams/recurring-themes', GetData<'/esoteric/dreams/recurring-themes'>>('/esoteric/dreams/recurring-themes', undefined, options),
     },
     essentialDignities: {
@@ -1975,6 +2160,11 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
     },
     gauquelinSectors: {
       compute: (body, options) => call<'/gauquelin-sectors', PostData<'/gauquelin-sectors'>>('/gauquelin-sectors', body, options),
+    },
+    geo: {
+      reverseGet: (query, options) => callGet<'/geo/reverse', GetData<'/geo/reverse'>>('/geo/reverse', query, options),
+      searchGet: (query, options) => callGet<'/geo/search', GetData<'/geo/search'>>('/geo/search', query, options),
+      timezoneGet: (query, options) => callGet<'/geo/timezone', GetData<'/geo/timezone'>>('/geo/timezone', query, options),
     },
     geodetic: {
       compute: (body, options) => call<'/geodetic', PostData<'/geodetic'>>('/geodetic', body, options),
@@ -2090,10 +2280,16 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
     },
     iching: {
       byQuestion: (body, options) => call<'/iching/by-question', PostData<'/iching/by-question'>>('/iching/by-question', body, options),
+      compatibility: (body, options) => call<'/iching/compatibility', PostData<'/iching/compatibility'>>('/iching/compatibility', body, options),
       compute: (body, options) => call<'/iching', PostData<'/iching'>>('/iching', body, options),
       daily: (body, options) => call<'/iching/daily', PostData<'/iching/daily'>>('/iching/daily', body, options),
+      plumBlossom: (body, options) => call<'/iching/plum-blossom', PostData<'/iching/plum-blossom'>>('/iching/plum-blossom', body, options),
+      reading: (body, options) => call<'/iching/reading', PostData<'/iching/reading'>>('/iching/reading', body, options),
       throwCoins: (body, options) => call<'/iching/throw-coins', PostData<'/iching/throw-coins'>>('/iching/throw-coins', body, options),
+      trigramAnalysis: (body, options) => call<'/iching/trigram-analysis', PostData<'/iching/trigram-analysis'>>('/iching/trigram-analysis', body, options),
+      trigramsGet: (options) => callGet<'/iching/trigrams', GetData<'/iching/trigrams'>>('/iching/trigrams', undefined, options),
       withChangingLines: (body, options) => call<'/iching/with-changing-lines', PostData<'/iching/with-changing-lines'>>('/iching/with-changing-lines', body, options),
+      yearly: (body, options) => call<'/iching/yearly', PostData<'/iching/yearly'>>('/iching/yearly', body, options),
     },
     ingresses: {
       compute: (body, options) => call<'/ingresses', PostData<'/ingresses'>>('/ingresses', body, options),
@@ -2197,6 +2393,7 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       chaldeanPersonalYear: (body, options) => call<'/numerology/chaldean/personal-year', PostData<'/numerology/chaldean/personal-year'>>('/numerology/chaldean/personal-year', body, options),
       chaldeanPinnacles: (body, options) => call<'/numerology/chaldean/pinnacles', PostData<'/numerology/chaldean/pinnacles'>>('/numerology/chaldean/pinnacles', body, options),
       chaldeanSoulUrge: (body, options) => call<'/numerology/chaldean/soul-urge', PostData<'/numerology/chaldean/soul-urge'>>('/numerology/chaldean/soul-urge', body, options),
+      houseNumber: (body, options) => call<'/numerology/house-number', PostData<'/numerology/house-number'>>('/numerology/house-number', body, options),
       kabbalisticBalance: (body, options) => call<'/numerology/kabbalistic/balance', PostData<'/numerology/kabbalistic/balance'>>('/numerology/kabbalistic/balance', body, options),
       kabbalisticBirthday: (body, options) => call<'/numerology/kabbalistic/birthday', PostData<'/numerology/kabbalistic/birthday'>>('/numerology/kabbalistic/birthday', body, options),
       kabbalisticChallenge: (body, options) => call<'/numerology/kabbalistic/challenge', PostData<'/numerology/kabbalistic/challenge'>>('/numerology/kabbalistic/challenge', body, options),
@@ -2219,6 +2416,9 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       kabbalisticStrictPersonalYear: (body, options) => call<'/numerology/kabbalistic-strict/personal-year', PostData<'/numerology/kabbalistic-strict/personal-year'>>('/numerology/kabbalistic-strict/personal-year', body, options),
       kabbalisticStrictPinnacles: (body, options) => call<'/numerology/kabbalistic-strict/pinnacles', PostData<'/numerology/kabbalistic-strict/pinnacles'>>('/numerology/kabbalistic-strict/pinnacles', body, options),
       kabbalisticStrictSoulUrge: (body, options) => call<'/numerology/kabbalistic-strict/soul-urge', PostData<'/numerology/kabbalistic-strict/soul-urge'>>('/numerology/kabbalistic-strict/soul-urge', body, options),
+      loShuGrid: (body, options) => call<'/numerology/lo-shu-grid', PostData<'/numerology/lo-shu-grid'>>('/numerology/lo-shu-grid', body, options),
+      mobileNumber: (body, options) => call<'/numerology/mobile-number', PostData<'/numerology/mobile-number'>>('/numerology/mobile-number', body, options),
+      nameCorrection: (body, options) => call<'/numerology/name-correction', PostData<'/numerology/name-correction'>>('/numerology/name-correction', body, options),
       pythagoreanBalance: (body, options) => call<'/numerology/pythagorean/balance', PostData<'/numerology/pythagorean/balance'>>('/numerology/pythagorean/balance', body, options),
       pythagoreanBirthday: (body, options) => call<'/numerology/pythagorean/birthday', PostData<'/numerology/pythagorean/birthday'>>('/numerology/pythagorean/birthday', body, options),
       pythagoreanChallenge: (body, options) => call<'/numerology/pythagorean/challenge', PostData<'/numerology/pythagorean/challenge'>>('/numerology/pythagorean/challenge', body, options),
@@ -2241,6 +2441,7 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       vedicPersonalYear: (body, options) => call<'/numerology/vedic/personal-year', PostData<'/numerology/vedic/personal-year'>>('/numerology/vedic/personal-year', body, options),
       vedicPinnacles: (body, options) => call<'/numerology/vedic/pinnacles', PostData<'/numerology/vedic/pinnacles'>>('/numerology/vedic/pinnacles', body, options),
       vedicSoulUrge: (body, options) => call<'/numerology/vedic/soul-urge', PostData<'/numerology/vedic/soul-urge'>>('/numerology/vedic/soul-urge', body, options),
+      vehicleNumber: (body, options) => call<'/numerology/vehicle-number', PostData<'/numerology/vehicle-number'>>('/numerology/vehicle-number', body, options),
     },
     palmistry: {
       fateLine: (body, options) => call<'/palmistry/fate-line', PostData<'/palmistry/fate-line'>>('/palmistry/fate-line', body, options),
@@ -2336,6 +2537,7 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       starMap: (body, options) => call<'/render/star-map', PostData<'/render/star-map'>>('/render/star-map', body, options),
       timeline: (body, options) => call<'/render/timeline', PostData<'/render/timeline'>>('/render/timeline', body, options),
       triWheel: (body, options) => call<'/render/tri-wheel', PostData<'/render/tri-wheel'>>('/render/tri-wheel', body, options),
+      vastu: (body, options) => call<'/render/vastu', PostData<'/render/vastu'>>('/render/vastu', body, options),
       wheelVedicEast: (body, options) => call<'/render/wheel-vedic-east', PostData<'/render/wheel-vedic-east'>>('/render/wheel-vedic-east', body, options),
       wheelVedicNorth: (body, options) => call<'/render/wheel-vedic-north', PostData<'/render/wheel-vedic-north'>>('/render/wheel-vedic-north', body, options),
       wheelVedicSouth: (body, options) => call<'/render/wheel-vedic-south', PostData<'/render/wheel-vedic-south'>>('/render/wheel-vedic-south', body, options),
@@ -2347,31 +2549,39 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       aiSynastryNarrative: (body, options) => call<'/reports/ai/synastry-narrative', PostData<'/reports/ai/synastry-narrative'>>('/reports/ai/synastry-narrative', body, options),
       aiTransitNarrative: (body, options) => call<'/reports/ai/transit-narrative', PostData<'/reports/ai/transit-narrative'>>('/reports/ai/transit-narrative', body, options),
       aiYearAheadNarrative: (body, options) => call<'/reports/ai/year-ahead-narrative', PostData<'/reports/ai/year-ahead-narrative'>>('/reports/ai/year-ahead-narrative', body, options),
+      bazi: (body, options) => call<'/reports/bazi', PostData<'/reports/bazi'>>('/reports/bazi', body, options),
       business: (body, options) => call<'/reports/business', PostData<'/reports/business'>>('/reports/business', body, options),
       career: (body, options) => call<'/reports/career', PostData<'/reports/career'>>('/reports/career', body, options),
       child: (body, options) => call<'/reports/child', PostData<'/reports/child'>>('/reports/child', body, options),
+      chineseYear: (body, options) => call<'/reports/chinese-year', PostData<'/reports/chinese-year'>>('/reports/chinese-year', body, options),
       gemstone: (body, options) => call<'/reports/gemstone', PostData<'/reports/gemstone'>>('/reports/gemstone', body, options),
       generate: (body, options) => call<'/reports/generate', PostData<'/reports/generate'>>('/reports/generate', body, options),
       historyGet: (options) => callGet<'/reports/history', GetData<'/reports/history'>>('/reports/history', undefined, options),
       humanDesign: (body, options) => call<'/reports/human-design', PostData<'/reports/human-design'>>('/reports/human-design', body, options),
+      kundliMatching: (body, options) => call<'/reports/kundli-matching', PostData<'/reports/kundli-matching'>>('/reports/kundli-matching', body, options),
       lalKitab: (body, options) => call<'/reports/lal-kitab', PostData<'/reports/lal-kitab'>>('/reports/lal-kitab', body, options),
       love: (body, options) => call<'/reports/love', PostData<'/reports/love'>>('/reports/love', body, options),
       money: (body, options) => call<'/reports/money', PostData<'/reports/money'>>('/reports/money', body, options),
       muhurta: (body, options) => call<'/reports/muhurta', PostData<'/reports/muhurta'>>('/reports/muhurta', body, options),
       natal: (body, options) => call<'/reports/natal', PostData<'/reports/natal'>>('/reports/natal', body, options),
+      numerology: (body, options) => call<'/reports/numerology', PostData<'/reports/numerology'>>('/reports/numerology', body, options),
       relocation: (body, options) => call<'/reports/relocation', PostData<'/reports/relocation'>>('/reports/relocation', body, options),
       stellaforge: (body, options) => call<'/reports/stellaforge', PostData<'/reports/stellaforge'>>('/reports/stellaforge', body, options),
       synastry: (body, options) => call<'/reports/synastry', PostData<'/reports/synastry'>>('/reports/synastry', body, options),
       tarot: (body, options) => call<'/reports/tarot', PostData<'/reports/tarot'>>('/reports/tarot', body, options),
       transitYearly: (body, options) => call<'/reports/transit-yearly', PostData<'/reports/transit-yearly'>>('/reports/transit-yearly', body, options),
+      vastu: (body, options) => call<'/reports/vastu', PostData<'/reports/vastu'>>('/reports/vastu', body, options),
       vedicKundli: (body, options) => call<'/reports/vedic-kundli', PostData<'/reports/vedic-kundli'>>('/reports/vedic-kundli', body, options),
     },
     retrogradePeriods: {
       compute: (body, options) => call<'/retrograde-periods', PostData<'/retrograde-periods'>>('/retrograde-periods', body, options),
     },
     runes: {
+      bindRune: (body, options) => call<'/runes/bind-rune', PostData<'/runes/bind-rune'>>('/runes/bind-rune', body, options),
       byZodiac: (body, options) => call<'/runes/by-zodiac', PostData<'/runes/by-zodiac'>>('/runes/by-zodiac', body, options),
+      calendar: (body, options) => call<'/runes/calendar', PostData<'/runes/calendar'>>('/runes/calendar', body, options),
       compute: (body, options) => call<'/runes', PostData<'/runes'>>('/runes', body, options),
+      five: (body, options) => call<'/runes/five', PostData<'/runes/five'>>('/runes/five', body, options),
       nine: (body, options) => call<'/runes/nine', PostData<'/runes/nine'>>('/runes/nine', body, options),
       single: (body, options) => call<'/runes/single', PostData<'/runes/single'>>('/runes/single', body, options),
       three: (body, options) => call<'/runes/three', PostData<'/runes/three'>>('/runes/three', body, options),
@@ -2413,9 +2623,11 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
     tarot: {
       decksGet: (options) => callGet<'/tarot/decks', GetData<'/tarot/decks'>>('/tarot/decks', undefined, options),
       lenormandCardsGet: (options) => callGet<'/tarot/lenormand/cards', GetData<'/tarot/lenormand/cards'>>('/tarot/lenormand/cards', undefined, options),
+      lenormandCombination: (body, options) => call<'/tarot/lenormand/combination', PostData<'/tarot/lenormand/combination'>>('/tarot/lenormand/combination', body, options),
       lenormandDaily: (body, options) => call<'/tarot/lenormand/daily', PostData<'/tarot/lenormand/daily'>>('/tarot/lenormand/daily', body, options),
       lenormandDraw9CardSquare: (body, options) => call<'/tarot/lenormand/draw/9-card-square', PostData<'/tarot/lenormand/draw/9-card-square'>>('/tarot/lenormand/draw/9-card-square', body, options),
       lenormandDrawCelticCrossLenormand: (body, options) => call<'/tarot/lenormand/draw/celtic-cross-lenormand', PostData<'/tarot/lenormand/draw/celtic-cross-lenormand'>>('/tarot/lenormand/draw/celtic-cross-lenormand', body, options),
+      lenormandDrawCustom: (body, options) => call<'/tarot/lenormand/draw/custom', PostData<'/tarot/lenormand/draw/custom'>>('/tarot/lenormand/draw/custom', body, options),
       lenormandDrawGrandTableau: (body, options) => call<'/tarot/lenormand/draw/grand-tableau', PostData<'/tarot/lenormand/draw/grand-tableau'>>('/tarot/lenormand/draw/grand-tableau', body, options),
       lenormandDrawLineOfFive: (body, options) => call<'/tarot/lenormand/draw/line-of-five', PostData<'/tarot/lenormand/draw/line-of-five'>>('/tarot/lenormand/draw/line-of-five', body, options),
       lenormandDrawRelationship: (body, options) => call<'/tarot/lenormand/draw/relationship', PostData<'/tarot/lenormand/draw/relationship'>>('/tarot/lenormand/draw/relationship', body, options),
@@ -2428,6 +2640,7 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       marseilleDrawCareer: (body, options) => call<'/tarot/marseille/draw/career', PostData<'/tarot/marseille/draw/career'>>('/tarot/marseille/draw/career', body, options),
       marseilleDrawCelticCross: (body, options) => call<'/tarot/marseille/draw/celtic-cross', PostData<'/tarot/marseille/draw/celtic-cross'>>('/tarot/marseille/draw/celtic-cross', body, options),
       marseilleDrawCross: (body, options) => call<'/tarot/marseille/draw/cross', PostData<'/tarot/marseille/draw/cross'>>('/tarot/marseille/draw/cross', body, options),
+      marseilleDrawCustom: (body, options) => call<'/tarot/marseille/draw/custom', PostData<'/tarot/marseille/draw/custom'>>('/tarot/marseille/draw/custom', body, options),
       marseilleDrawDecision: (body, options) => call<'/tarot/marseille/draw/decision', PostData<'/tarot/marseille/draw/decision'>>('/tarot/marseille/draw/decision', body, options),
       marseilleDrawHero: (body, options) => call<'/tarot/marseille/draw/hero', PostData<'/tarot/marseille/draw/hero'>>('/tarot/marseille/draw/hero', body, options),
       marseilleDrawLove: (body, options) => call<'/tarot/marseille/draw/love', PostData<'/tarot/marseille/draw/love'>>('/tarot/marseille/draw/love', body, options),
@@ -2450,6 +2663,7 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       riderWaiteDrawCareer: (body, options) => call<'/tarot/rider-waite/draw/career', PostData<'/tarot/rider-waite/draw/career'>>('/tarot/rider-waite/draw/career', body, options),
       riderWaiteDrawCelticCross: (body, options) => call<'/tarot/rider-waite/draw/celtic-cross', PostData<'/tarot/rider-waite/draw/celtic-cross'>>('/tarot/rider-waite/draw/celtic-cross', body, options),
       riderWaiteDrawChakra: (body, options) => call<'/tarot/rider-waite/draw/chakra', PostData<'/tarot/rider-waite/draw/chakra'>>('/tarot/rider-waite/draw/chakra', body, options),
+      riderWaiteDrawCustom: (body, options) => call<'/tarot/rider-waite/draw/custom', PostData<'/tarot/rider-waite/draw/custom'>>('/tarot/rider-waite/draw/custom', body, options),
       riderWaiteDrawDecision: (body, options) => call<'/tarot/rider-waite/draw/decision', PostData<'/tarot/rider-waite/draw/decision'>>('/tarot/rider-waite/draw/decision', body, options),
       riderWaiteDrawHorseshoe: (body, options) => call<'/tarot/rider-waite/draw/horseshoe', PostData<'/tarot/rider-waite/draw/horseshoe'>>('/tarot/rider-waite/draw/horseshoe', body, options),
       riderWaiteDrawLoveTriangle: (body, options) => call<'/tarot/rider-waite/draw/love-triangle', PostData<'/tarot/rider-waite/draw/love-triangle'>>('/tarot/rider-waite/draw/love-triangle', body, options),
@@ -2484,14 +2698,39 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       batch: (body, options) => call<'/translate/batch', PostData<'/translate/batch'>>('/translate/batch', body, options),
       languagesGet: (options) => callGet<'/translate/languages', GetData<'/translate/languages'>>('/translate/languages', undefined, options),
     },
+    vastu: {
+      directions: (body, options) => call<'/vastu/directions', PostData<'/vastu/directions'>>('/vastu/directions', body, options),
+      entrance: (body, options) => call<'/vastu/entrance', PostData<'/vastu/entrance'>>('/vastu/entrance', body, options),
+      mandala: (body, options) => call<'/vastu/mandala', PostData<'/vastu/mandala'>>('/vastu/mandala', body, options),
+      plan: (body, options) => call<'/vastu/plan', PostData<'/vastu/plan'>>('/vastu/plan', body, options),
+      rooms: (body, options) => call<'/vastu/rooms', PostData<'/vastu/rooms'>>('/vastu/rooms', body, options),
+      zones: (body, options) => call<'/vastu/zones', PostData<'/vastu/zones'>>('/vastu/zones', body, options),
+    },
     vedic: {
+      ashtakavargaPrastara: (body, options) => call<'/vedic/ashtakavarga/prastara', PostData<'/vedic/ashtakavarga/prastara'>>('/vedic/ashtakavarga/prastara', body, options),
+      ashtakavargaShodhana: (body, options) => call<'/vedic/ashtakavarga/shodhana', PostData<'/vedic/ashtakavarga/shodhana'>>('/vedic/ashtakavarga/shodhana', body, options),
       bhavabala: (body, options) => call<'/vedic/bhavabala', PostData<'/vedic/bhavabala'>>('/vedic/bhavabala', body, options),
+      calendarFestivals: (body, options) => call<'/vedic/calendar/festivals', PostData<'/vedic/calendar/festivals'>>('/vedic/calendar/festivals', body, options),
+      calendarMonths: (body, options) => call<'/vedic/calendar/months', PostData<'/vedic/calendar/months'>>('/vedic/calendar/months', body, options),
+      calendarRegionalDate: (body, options) => call<'/vedic/calendar/regional/date', PostData<'/vedic/calendar/regional/date'>>('/vedic/calendar/regional/date', body, options),
+      calendarRegionalMonths: (body, options) => call<'/vedic/calendar/regional/months', PostData<'/vedic/calendar/regional/months'>>('/vedic/calendar/regional/months', body, options),
+      calendarVrats: (body, options) => call<'/vedic/calendar/vrats', PostData<'/vedic/calendar/vrats'>>('/vedic/calendar/vrats', body, options),
       compatibilityAshtakoot: (body, options) => call<'/vedic/compatibility/ashtakoot', PostData<'/vedic/compatibility/ashtakoot'>>('/vedic/compatibility/ashtakoot', body, options),
       compatibilityBhriguMatch: (body, options) => call<'/vedic/compatibility/bhrigu-match', PostData<'/vedic/compatibility/bhrigu-match'>>('/vedic/compatibility/bhrigu-match', body, options),
+      compatibilityBulk: (body, options) => call<'/vedic/compatibility/bulk', PostData<'/vedic/compatibility/bulk'>>('/vedic/compatibility/bulk', body, options),
+      compatibilityCoupleReport: (body, options) => call<'/vedic/compatibility/couple-report', PostData<'/vedic/compatibility/couple-report'>>('/vedic/compatibility/couple-report', body, options),
+      compatibilityDasha: (body, options) => call<'/vedic/compatibility/dasha', PostData<'/vedic/compatibility/dasha'>>('/vedic/compatibility/dasha', body, options),
       compatibilityDashakoota: (body, options) => call<'/vedic/compatibility/dashakoota', PostData<'/vedic/compatibility/dashakoota'>>('/vedic/compatibility/dashakoota', body, options),
+      compatibilityDoshaCancellation: (body, options) => call<'/vedic/compatibility/dosha-cancellation', PostData<'/vedic/compatibility/dosha-cancellation'>>('/vedic/compatibility/dosha-cancellation', body, options),
       compatibilityFull: (body, options) => call<'/vedic/compatibility/full', PostData<'/vedic/compatibility/full'>>('/vedic/compatibility/full', body, options),
       compatibilityMangalMatch: (body, options) => call<'/vedic/compatibility/mangal-match', PostData<'/vedic/compatibility/mangal-match'>>('/vedic/compatibility/mangal-match', body, options),
       compatibilityManglikCheck: (body, options) => call<'/vedic/compatibility/manglik-check', PostData<'/vedic/compatibility/manglik-check'>>('/vedic/compatibility/manglik-check', body, options),
+      compatibilityNavamsa: (body, options) => call<'/vedic/compatibility/navamsa', PostData<'/vedic/compatibility/navamsa'>>('/vedic/compatibility/navamsa', body, options),
+      compatibilityPorutham: (body, options) => call<'/vedic/compatibility/porutham', PostData<'/vedic/compatibility/porutham'>>('/vedic/compatibility/porutham', body, options),
+      compatibilityPoruthamMahendra: (body, options) => call<'/vedic/compatibility/porutham/mahendra', PostData<'/vedic/compatibility/porutham/mahendra'>>('/vedic/compatibility/porutham/mahendra', body, options),
+      compatibilityPoruthamRajju: (body, options) => call<'/vedic/compatibility/porutham/rajju', PostData<'/vedic/compatibility/porutham/rajju'>>('/vedic/compatibility/porutham/rajju', body, options),
+      compatibilityPoruthamStreeDeergha: (body, options) => call<'/vedic/compatibility/porutham/stree-deergha', PostData<'/vedic/compatibility/porutham/stree-deergha'>>('/vedic/compatibility/porutham/stree-deergha', body, options),
+      compatibilityPoruthamVedha: (body, options) => call<'/vedic/compatibility/porutham/vedha', PostData<'/vedic/compatibility/porutham/vedha'>>('/vedic/compatibility/porutham/vedha', body, options),
       dashasAshtottariAntar: (body, options) => call<'/vedic/dashas/ashtottari/antar', PostData<'/vedic/dashas/ashtottari/antar'>>('/vedic/dashas/ashtottari/antar', body, options),
       dashasAshtottariMaha: (body, options) => call<'/vedic/dashas/ashtottari/maha', PostData<'/vedic/dashas/ashtottari/maha'>>('/vedic/dashas/ashtottari/maha', body, options),
       dashasAshtottariPrana: (body, options) => call<'/vedic/dashas/ashtottari/prana', PostData<'/vedic/dashas/ashtottari/prana'>>('/vedic/dashas/ashtottari/prana', body, options),
@@ -2502,11 +2741,21 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       dashasCharaPrana: (body, options) => call<'/vedic/dashas/chara/prana', PostData<'/vedic/dashas/chara/prana'>>('/vedic/dashas/chara/prana', body, options),
       dashasCharaPratyantar: (body, options) => call<'/vedic/dashas/chara/pratyantar', PostData<'/vedic/dashas/chara/pratyantar'>>('/vedic/dashas/chara/pratyantar', body, options),
       dashasCharaSookshma: (body, options) => call<'/vedic/dashas/chara/sookshma', PostData<'/vedic/dashas/chara/sookshma'>>('/vedic/dashas/chara/sookshma', body, options),
+      dashasDwadashottariAntar: (body, options) => call<'/vedic/dashas/dwadashottari/antar', PostData<'/vedic/dashas/dwadashottari/antar'>>('/vedic/dashas/dwadashottari/antar', body, options),
+      dashasDwadashottariMaha: (body, options) => call<'/vedic/dashas/dwadashottari/maha', PostData<'/vedic/dashas/dwadashottari/maha'>>('/vedic/dashas/dwadashottari/maha', body, options),
+      dashasDwadashottariPrana: (body, options) => call<'/vedic/dashas/dwadashottari/prana', PostData<'/vedic/dashas/dwadashottari/prana'>>('/vedic/dashas/dwadashottari/prana', body, options),
+      dashasDwadashottariPratyantar: (body, options) => call<'/vedic/dashas/dwadashottari/pratyantar', PostData<'/vedic/dashas/dwadashottari/pratyantar'>>('/vedic/dashas/dwadashottari/pratyantar', body, options),
+      dashasDwadashottariSookshma: (body, options) => call<'/vedic/dashas/dwadashottari/sookshma', PostData<'/vedic/dashas/dwadashottari/sookshma'>>('/vedic/dashas/dwadashottari/sookshma', body, options),
       dashasKalachakraAntar: (body, options) => call<'/vedic/dashas/kalachakra/antar', PostData<'/vedic/dashas/kalachakra/antar'>>('/vedic/dashas/kalachakra/antar', body, options),
       dashasKalachakraMaha: (body, options) => call<'/vedic/dashas/kalachakra/maha', PostData<'/vedic/dashas/kalachakra/maha'>>('/vedic/dashas/kalachakra/maha', body, options),
       dashasKalachakraPrana: (body, options) => call<'/vedic/dashas/kalachakra/prana', PostData<'/vedic/dashas/kalachakra/prana'>>('/vedic/dashas/kalachakra/prana', body, options),
       dashasKalachakraPratyantar: (body, options) => call<'/vedic/dashas/kalachakra/pratyantar', PostData<'/vedic/dashas/kalachakra/pratyantar'>>('/vedic/dashas/kalachakra/pratyantar', body, options),
       dashasKalachakraSookshma: (body, options) => call<'/vedic/dashas/kalachakra/sookshma', PostData<'/vedic/dashas/kalachakra/sookshma'>>('/vedic/dashas/kalachakra/sookshma', body, options),
+      dashasPanchottariAntar: (body, options) => call<'/vedic/dashas/panchottari/antar', PostData<'/vedic/dashas/panchottari/antar'>>('/vedic/dashas/panchottari/antar', body, options),
+      dashasPanchottariMaha: (body, options) => call<'/vedic/dashas/panchottari/maha', PostData<'/vedic/dashas/panchottari/maha'>>('/vedic/dashas/panchottari/maha', body, options),
+      dashasPanchottariPrana: (body, options) => call<'/vedic/dashas/panchottari/prana', PostData<'/vedic/dashas/panchottari/prana'>>('/vedic/dashas/panchottari/prana', body, options),
+      dashasPanchottariPratyantar: (body, options) => call<'/vedic/dashas/panchottari/pratyantar', PostData<'/vedic/dashas/panchottari/pratyantar'>>('/vedic/dashas/panchottari/pratyantar', body, options),
+      dashasPanchottariSookshma: (body, options) => call<'/vedic/dashas/panchottari/sookshma', PostData<'/vedic/dashas/panchottari/sookshma'>>('/vedic/dashas/panchottari/sookshma', body, options),
       dashasShatabdikaAntar: (body, options) => call<'/vedic/dashas/shatabdika/antar', PostData<'/vedic/dashas/shatabdika/antar'>>('/vedic/dashas/shatabdika/antar', body, options),
       dashasShatabdikaMaha: (body, options) => call<'/vedic/dashas/shatabdika/maha', PostData<'/vedic/dashas/shatabdika/maha'>>('/vedic/dashas/shatabdika/maha', body, options),
       dashasShatabdikaPrana: (body, options) => call<'/vedic/dashas/shatabdika/prana', PostData<'/vedic/dashas/shatabdika/prana'>>('/vedic/dashas/shatabdika/prana', body, options),
@@ -2604,27 +2853,52 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       muhuratInvestment: (body, options) => call<'/vedic/muhurat/investment', PostData<'/vedic/muhurat/investment'>>('/vedic/muhurat/investment', body, options),
       muhuratJourneyLong: (body, options) => call<'/vedic/muhurat/journey-long', PostData<'/vedic/muhurat/journey-long'>>('/vedic/muhurat/journey-long', body, options),
       muhuratMarriage: (body, options) => call<'/vedic/muhurat/marriage', PostData<'/vedic/muhurat/marriage'>>('/vedic/muhurat/marriage', body, options),
+      muhuratMonth: (body, options) => call<'/vedic/muhurat/month', PostData<'/vedic/muhurat/month'>>('/vedic/muhurat/month', body, options),
       muhuratNameChange: (body, options) => call<'/vedic/muhurat/name-change', PostData<'/vedic/muhurat/name-change'>>('/vedic/muhurat/name-change', body, options),
       muhuratNamingCeremony: (body, options) => call<'/vedic/muhurat/naming-ceremony', PostData<'/vedic/muhurat/naming-ceremony'>>('/vedic/muhurat/naming-ceremony', body, options),
       muhuratPropertyPurchase: (body, options) => call<'/vedic/muhurat/property-purchase', PostData<'/vedic/muhurat/property-purchase'>>('/vedic/muhurat/property-purchase', body, options),
       muhuratSurgery: (body, options) => call<'/vedic/muhurat/surgery', PostData<'/vedic/muhurat/surgery'>>('/vedic/muhurat/surgery', body, options),
       muhuratTravel: (body, options) => call<'/vedic/muhurat/travel', PostData<'/vedic/muhurat/travel'>>('/vedic/muhurat/travel', body, options),
       muhuratVehiclePurchase: (body, options) => call<'/vedic/muhurat/vehicle-purchase', PostData<'/vedic/muhurat/vehicle-purchase'>>('/vedic/muhurat/vehicle-purchase', body, options),
+      panchangChandraBala: (body, options) => call<'/vedic/panchang/chandra-bala', PostData<'/vedic/panchang/chandra-bala'>>('/vedic/panchang/chandra-bala', body, options),
+      panchangChandrashtama: (body, options) => call<'/vedic/panchang/chandrashtama', PostData<'/vedic/panchang/chandrashtama'>>('/vedic/panchang/chandrashtama', body, options),
+      panchangChandrashtamaDay: (body, options) => call<'/vedic/panchang/chandrashtama/day', PostData<'/vedic/panchang/chandrashtama/day'>>('/vedic/panchang/chandrashtama/day', body, options),
       panchangChoghadia: (body, options) => call<'/vedic/panchang/choghadia', PostData<'/vedic/panchang/choghadia'>>('/vedic/panchang/choghadia', body, options),
+      panchangDishaShool: (body, options) => call<'/vedic/panchang/disha-shool', PostData<'/vedic/panchang/disha-shool'>>('/vedic/panchang/disha-shool', body, options),
       panchangFull: (body, options) => call<'/vedic/panchang/full', PostData<'/vedic/panchang/full'>>('/vedic/panchang/full', body, options),
+      panchangGowri: (body, options) => call<'/vedic/panchang/gowri', PostData<'/vedic/panchang/gowri'>>('/vedic/panchang/gowri', body, options),
       panchangHora: (body, options) => call<'/vedic/panchang/hora', PostData<'/vedic/panchang/hora'>>('/vedic/panchang/hora', body, options),
       panchangKarana: (body, options) => call<'/vedic/panchang/karana', PostData<'/vedic/panchang/karana'>>('/vedic/panchang/karana', body, options),
       panchangNakshatraOfDay: (body, options) => call<'/vedic/panchang/nakshatra-of-day', PostData<'/vedic/panchang/nakshatra-of-day'>>('/vedic/panchang/nakshatra-of-day', body, options),
+      panchangPanchaPakshi: (body, options) => call<'/vedic/panchang/pancha-pakshi', PostData<'/vedic/panchang/pancha-pakshi'>>('/vedic/panchang/pancha-pakshi', body, options),
       panchangRahuKaal: (body, options) => call<'/vedic/panchang/rahu-kaal', PostData<'/vedic/panchang/rahu-kaal'>>('/vedic/panchang/rahu-kaal', body, options),
+      panchangTaraBala: (body, options) => call<'/vedic/panchang/tara-bala', PostData<'/vedic/panchang/tara-bala'>>('/vedic/panchang/tara-bala', body, options),
       panchangTithi: (body, options) => call<'/vedic/panchang/tithi', PostData<'/vedic/panchang/tithi'>>('/vedic/panchang/tithi', body, options),
       panchangYoga: (body, options) => call<'/vedic/panchang/yoga', PostData<'/vedic/panchang/yoga'>>('/vedic/panchang/yoga', body, options),
+      prashnaAnalysis: (body, options) => call<'/vedic/prashna/analysis', PostData<'/vedic/prashna/analysis'>>('/vedic/prashna/analysis', body, options),
+      prashnaChart: (body, options) => call<'/vedic/prashna/chart', PostData<'/vedic/prashna/chart'>>('/vedic/prashna/chart', body, options),
+      prashnaNumber: (body, options) => call<'/vedic/prashna/number', PostData<'/vedic/prashna/number'>>('/vedic/prashna/number', body, options),
+      remediesByDoshaGet: (query, options) => callGet<'/vedic/remedies/by-dosha', GetData<'/vedic/remedies/by-dosha'>>('/vedic/remedies/by-dosha', query, options),
+      remediesByGrahaGet: (query, options) => callGet<'/vedic/remedies/by-graha', GetData<'/vedic/remedies/by-graha'>>('/vedic/remedies/by-graha', query, options),
+      remediesByTypeGet: (query, options) => callGet<'/vedic/remedies/by-type', GetData<'/vedic/remedies/by-type'>>('/vedic/remedies/by-type', query, options),
+      remediesCatalogueGet: (query, options) => callGet<'/vedic/remedies/catalogue', GetData<'/vedic/remedies/catalogue'>>('/vedic/remedies/catalogue', query, options),
+      remediesChart: (body, options) => call<'/vedic/remedies/chart', PostData<'/vedic/remedies/chart'>>('/vedic/remedies/chart', body, options),
       shadbalaCheshta: (body, options) => call<'/vedic/shadbala/cheshta', PostData<'/vedic/shadbala/cheshta'>>('/vedic/shadbala/cheshta', body, options),
       shadbalaDig: (body, options) => call<'/vedic/shadbala/dig', PostData<'/vedic/shadbala/dig'>>('/vedic/shadbala/dig', body, options),
       shadbalaDrik: (body, options) => call<'/vedic/shadbala/drik', PostData<'/vedic/shadbala/drik'>>('/vedic/shadbala/drik', body, options),
       shadbalaFull: (body, options) => call<'/vedic/shadbala/full', PostData<'/vedic/shadbala/full'>>('/vedic/shadbala/full', body, options),
+      shadbalaIshtaKashta: (body, options) => call<'/vedic/shadbala/ishta-kashta', PostData<'/vedic/shadbala/ishta-kashta'>>('/vedic/shadbala/ishta-kashta', body, options),
       shadbalaKala: (body, options) => call<'/vedic/shadbala/kala', PostData<'/vedic/shadbala/kala'>>('/vedic/shadbala/kala', body, options),
       shadbalaNaisargika: (body, options) => call<'/vedic/shadbala/naisargika', PostData<'/vedic/shadbala/naisargika'>>('/vedic/shadbala/naisargika', body, options),
       shadbalaSthana: (body, options) => call<'/vedic/shadbala/sthana', PostData<'/vedic/shadbala/sthana'>>('/vedic/shadbala/sthana', body, options),
+      timingAll: (body, options) => call<'/vedic/timing/all', PostData<'/vedic/timing/all'>>('/vedic/timing/all', body, options),
+      timingCareer: (body, options) => call<'/vedic/timing/career', PostData<'/vedic/timing/career'>>('/vedic/timing/career', body, options),
+      timingChildren: (body, options) => call<'/vedic/timing/children', PostData<'/vedic/timing/children'>>('/vedic/timing/children', body, options),
+      timingEducation: (body, options) => call<'/vedic/timing/education', PostData<'/vedic/timing/education'>>('/vedic/timing/education', body, options),
+      timingForeign: (body, options) => call<'/vedic/timing/foreign', PostData<'/vedic/timing/foreign'>>('/vedic/timing/foreign', body, options),
+      timingMarriage: (body, options) => call<'/vedic/timing/marriage', PostData<'/vedic/timing/marriage'>>('/vedic/timing/marriage', body, options),
+      timingProperty: (body, options) => call<'/vedic/timing/property', PostData<'/vedic/timing/property'>>('/vedic/timing/property', body, options),
+      upagrahas: (body, options) => call<'/vedic/upagrahas', PostData<'/vedic/upagrahas'>>('/vedic/upagrahas', body, options),
       vargaD1: (body, options) => call<'/vedic/varga/D1', PostData<'/vedic/varga/D1'>>('/vedic/varga/D1', body, options),
       vargaD10: (body, options) => call<'/vedic/varga/D10', PostData<'/vedic/varga/D10'>>('/vedic/varga/D10', body, options),
       vargaD12: (body, options) => call<'/vedic/varga/D12', PostData<'/vedic/varga/D12'>>('/vedic/varga/D12', body, options),
@@ -2651,12 +2925,14 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
       yogasJaiminiShubhaGraha: (body, options) => call<'/vedic/yogas/jaimini/shubha-graha', PostData<'/vedic/yogas/jaimini/shubha-graha'>>('/vedic/yogas/jaimini/shubha-graha', body, options),
       yogasJaiminiViparita: (body, options) => call<'/vedic/yogas/jaimini/viparita', PostData<'/vedic/yogas/jaimini/viparita'>>('/vedic/yogas/jaimini/viparita', body, options),
       yogasParasharaAdhi: (body, options) => call<'/vedic/yogas/parashara/adhi', PostData<'/vedic/yogas/parashara/adhi'>>('/vedic/yogas/parashara/adhi', body, options),
+      yogasParasharaChandra: (body, options) => call<'/vedic/yogas/parashara/chandra', PostData<'/vedic/yogas/parashara/chandra'>>('/vedic/yogas/parashara/chandra', body, options),
       yogasParasharaDhana: (body, options) => call<'/vedic/yogas/parashara/dhana', PostData<'/vedic/yogas/parashara/dhana'>>('/vedic/yogas/parashara/dhana', body, options),
       yogasParasharaDharmaKarmadhipati: (body, options) => call<'/vedic/yogas/parashara/dharma-karmadhipati', PostData<'/vedic/yogas/parashara/dharma-karmadhipati'>>('/vedic/yogas/parashara/dharma-karmadhipati', body, options),
       yogasParasharaFull: (body, options) => call<'/vedic/yogas/parashara/full', PostData<'/vedic/yogas/parashara/full'>>('/vedic/yogas/parashara/full', body, options),
       yogasParasharaGajakesari: (body, options) => call<'/vedic/yogas/parashara/gajakesari', PostData<'/vedic/yogas/parashara/gajakesari'>>('/vedic/yogas/parashara/gajakesari', body, options),
       yogasParasharaPanchaMahapurusha: (body, options) => call<'/vedic/yogas/parashara/pancha-mahapurusha', PostData<'/vedic/yogas/parashara/pancha-mahapurusha'>>('/vedic/yogas/parashara/pancha-mahapurusha', body, options),
       yogasParasharaRaja: (body, options) => call<'/vedic/yogas/parashara/raja', PostData<'/vedic/yogas/parashara/raja'>>('/vedic/yogas/parashara/raja', body, options),
+      yogasParasharaSurya: (body, options) => call<'/vedic/yogas/parashara/surya', PostData<'/vedic/yogas/parashara/surya'>>('/vedic/yogas/parashara/surya', body, options),
     },
     vedicDivisional: {
       compute: (body, options) => call<'/vedic-divisional', PostData<'/vedic-divisional'>>('/vedic-divisional', body, options),
@@ -2677,6 +2953,8 @@ export function buildNamespaces(client: AstrowayClient, sse: SseCapable): Astrow
     },
     wellness: {
       biorhythm: (body, options) => call<'/wellness/biorhythm', PostData<'/wellness/biorhythm'>>('/wellness/biorhythm', body, options),
+      biorhythmBestDays: (body, options) => call<'/wellness/biorhythm/best-days', PostData<'/wellness/biorhythm/best-days'>>('/wellness/biorhythm/best-days', body, options),
+      biorhythmCompatibility: (body, options) => call<'/wellness/biorhythm/compatibility', PostData<'/wellness/biorhythm/compatibility'>>('/wellness/biorhythm/compatibility', body, options),
       crystals: (body, options) => call<'/wellness/crystals', PostData<'/wellness/crystals'>>('/wellness/crystals', body, options),
       cycle: (body, options) => call<'/wellness/cycle', PostData<'/wellness/cycle'>>('/wellness/cycle', body, options),
       diet: (body, options) => call<'/wellness/diet', PostData<'/wellness/diet'>>('/wellness/diet', body, options),

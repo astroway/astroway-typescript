@@ -182,6 +182,11 @@ export interface NatalTextsResult {
   missing: string[];
 }
 
+/** Result of `aw.auth.keys.me()`: plan, balance, period end, bound domain and status of the calling key. */
+export type KeyInfo = NonNullable<
+  paths['/auth/keys/me']['get']['responses'][200]['content']['application/json']['data']
+>;
+
 /**
  * Type-safe AstroWay client. Use the typed namespaces for IDE autocomplete
  * (`aw.synastry.aspectGrid({...})`) — they wrap the underlying openapi-fetch
@@ -209,6 +214,18 @@ export class Astroway {
     cache: ResolvedCache | null;
     dispatcher: unknown;
     lang: string | null;
+  };
+
+  /**
+   * Self-service calls about the calling key. `/auth/*` is tagged System, so the
+   * generator skips it and the method is written here.
+   *
+   *   const { plan, credits_remaining } = await aw.auth.keys.me();
+   */
+  readonly auth = {
+    keys: {
+      me: (options?: CallOptions): Promise<KeyInfo> => this.keyInfo(options),
+    },
   };
 
   constructor(options: AstrowayOptions) {
@@ -331,7 +348,8 @@ export class Astroway {
         if (dispatcher !== undefined) reqInit.dispatcher = dispatcher;
         try {
           const res = await fetchWithRetry(
-            () => fetchImpl(input, reqInit),
+            // A Request body is read once: each attempt sends a clone, the original stays unread.
+            () => fetchImpl(input instanceof Request ? input.clone() : input, reqInit),
             retry,
           );
           await throwOnApiError(res);
@@ -403,6 +421,21 @@ export class Astroway {
     const { data, error } = await this.client.GET('/health' as never);
     if (error) throw new ApiError(`SDK health() call failed: ${String(error)}`);
     return (data as { data: never }).data;
+  }
+
+  private async keyInfo(options?: CallOptions): Promise<KeyInfo> {
+    const init: Record<string, unknown> = {};
+    const headers: Record<string, string> = { ...(options?.headers ?? {}) };
+    if (options?.timeoutMs !== undefined && options.timeoutMs > 0) {
+      headers['x-astroway-timeout-ms'] = String(options.timeoutMs);
+    }
+    if (Object.keys(headers).length > 0) init.headers = headers;
+    if (options?.signal) init.signal = options.signal;
+    const { data, error } = await (
+      this.client.GET as (path: '/auth/keys/me', i: Record<string, unknown>) => Promise<{ data?: unknown; error?: unknown }>
+    )('/auth/keys/me', init);
+    if (error) throw new ApiError(`SDK auth.keys.me() call failed: ${String(error)}`);
+    return (data as { data: KeyInfo }).data;
   }
 
   /**

@@ -125,7 +125,16 @@ const grid = await aw.drawChart(chart, { kind: 'aspect-grid' });
 const bi = await aw.drawBiWheel(chart, partnerChart, { crossAspects: true });
 ```
 
-`theme: 'css'` paints colours as CSS variables (`--aw-ring`, `--aw-fg`...) and adds stable `aw-*` classes, so an SVG inlined into your page takes its colours. From birth data instead, `aw.render.wheelWestern({ ...birth, options })` computes the chart too (10 credits). Docs: https://api.astroway.info/en/products/svg-charts/
+`theme: 'css'` paints colours as CSS variables (`--aw-ring`, `--aw-fg`...) and adds stable `aw-*` classes, so an SVG inlined into your page takes its colours. The four Western wheels take `labels` (`asc`, `dsc`, `mc`, `ic`, `title`, `desc` and per-body names under `bodies`) for your own language; `crossAspects` on the bi-wheel draws the aspects between the two charts. From birth data instead, `aw.render.wheelWestern({ ...birth, options })` computes the chart too (10 credits). Docs: https://api.astroway.info/en/products/svg-charts/
+
+### Key and balance
+
+```ts
+const info = await aw.auth.keys.me(); // free, no credits
+console.log(info.plan, info.credits_remaining, info.period_end);
+```
+
+An unmetered key returns null credits and `unlimited: true`.
 
 ### White-label PDF report
 
