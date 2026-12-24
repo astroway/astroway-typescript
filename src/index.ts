@@ -383,6 +383,17 @@ export class Astroway {
     };
 
     this.client = createClient<paths>(clientOpts);
+    /* A report in Markdown or HTML and an iCalendar feed are the answer itself: handed over as a string, where the
+       default JSON parsing threw a SyntaxError. A caller's own `parseAs` still gets the untouched body. */
+    this.client.use({
+      async onResponse({ response, options: { parseAs } }) {
+        if (parseAs !== 'json' || !response.ok) return undefined;
+        const type = (response.headers.get('content-type') ?? '').split(';')[0]!.trim();
+        if (!/^(text\/(markdown|html|calendar|csv|plain)|image\/svg\+xml)$/.test(type)) return undefined;
+        const { status, statusText, headers } = response;
+        return new Response(JSON.stringify(await response.text()), { status, statusText, headers });
+      },
+    });
     /* `this` goes in as well as the fetch client: the two `/mcp/*` endpoints
        that answer `text/event-stream` are generated as streaming methods and
        call `streamSSE` on it. */

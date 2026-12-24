@@ -9,26 +9,72 @@ on:
 
 permissions:
   contents: read
-  id-token: write
-  attestations: write
 
 jobs:
-  publish:
+  # npm ci, sync-spec, build and test run dependency code, so this job has no
+  # id-token and no npm token: it hands over the packed tarball and its sha256.
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      tarball: ${{ steps.pack.outputs.tarball }}
+      sha256: ${{ steps.pack.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run sync-spec
+      - run: npm run build
+      - run: npm test
+      - name: Pack
+        id: pack
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pkg"
+          TARBALL=$(npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/pkg" | tail -1)
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/pkg/$TARBALL" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: ${{ runner.temp }}/pkg/*.tgz
+          retention-days: 1
+          if-no-files-found: error
+
+  # Publishes the tarball as built; runs no package code, so the OIDC token stays here.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
       - name: Setup Node 24
         uses: actions/setup-node@v4
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm ci
-      - run: npm run sync-spec
-      - run: npm run build
-      - run: npm test
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: pkg
+      - name: Verify and unpack
+        env:
+          TARBALL: ${{ needs.build.outputs.tarball }}
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          echo "${SHA256}  pkg/${TARBALL}" | sha256sum -c -
+          tar -xzf "pkg/${TARBALL}" -C pkg
       - uses: actions/attest-build-provenance@v2
         with:
-          subject-path: dist/**/*
-      - run: npm publish --provenance --access public
+          subject-path: pkg/package/dist/**/*
+      - run: npm publish "pkg/${TARBALL}" --ignore-scripts --provenance --access public
         env:
+          TARBALL: ${{ needs.build.outputs.tarball }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
