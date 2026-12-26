@@ -74,7 +74,7 @@ jobs:
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: pkg/package/dist/**/*
-      - run: npm publish "pkg/${TARBALL}" --ignore-scripts --provenance --access public
+      - run: npm publish "./pkg/${TARBALL}" --ignore-scripts --provenance --access public
         env:
           TARBALL: ${{ needs.build.outputs.tarball }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

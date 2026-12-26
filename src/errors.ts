@@ -30,7 +30,7 @@ export class ApiError extends Error {
   override readonly name: string = 'ApiError';
   /** HTTP status code, when known. `undefined` for connection/timeout. */
   readonly status?: number;
-  /** Server-provided error code (e.g. 'INVALID_KEY', 'OUT_OF_CREDITS'). */
+  /** Server-provided error code (e.g. 'INVALID_KEY', 'CREDITS_EXHAUSTED'). */
   readonly code?: string;
   /** Raw response body (parsed if JSON). */
   readonly body?: unknown;
@@ -86,7 +86,7 @@ export class RateLimitError extends ApiError {
 
 /**
  * Account ran out of credits / quota for the current period. HTTP 402 or
- * `code: OUT_OF_CREDITS` / `QUOTA_EXCEEDED`. Distinct from RateLimitError
+ * `code: CREDITS_EXHAUSTED` / `KEY_BUDGET_EXHAUSTED` / `SPEND_CAP_REACHED`. Distinct from RateLimitError
  * (which is short-window throttling — backing off helps; for quota you need
  * to top up or wait until the period resets).
  */
@@ -117,7 +117,7 @@ interface ClassifyArgs {
   retryAfterSeconds?: number;
 }
 
-const QUOTA_CODES = new Set(['OUT_OF_CREDITS', 'QUOTA_EXCEEDED', 'CREDIT_LIMIT_REACHED']);
+export const QUOTA_CODES: ReadonlySet<string> = new Set(['CREDITS_EXHAUSTED', 'KEY_BUDGET_EXHAUSTED', 'SPEND_CAP_REACHED', 'OUT_OF_CREDITS', 'QUOTA_EXCEEDED', 'CREDIT_LIMIT_REACHED']);
 const CALCULATION_CODES = new Set(['CALCULATION_ERROR', 'EPHEMERIS_ERROR']);
 
 /**

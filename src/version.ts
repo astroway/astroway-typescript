@@ -1,2 +1,2 @@
-/** Auto-injected from package.json at build time. Update via npm version <bump>. */
-export const SDK_VERSION = '1.3.0';
+/** Kept equal to package.json by tests/version.test.ts. */
+export const SDK_VERSION = '1.13.2';

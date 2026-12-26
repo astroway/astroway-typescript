@@ -1,3 +1,5 @@
+import { QUOTA_CODES } from './errors.js';
+
 /**
  * Retry helper. Default — 2 retries, exponential backoff with full jitter,
  * on connection errors / 408 / 409 / 429 / 5xx. Honors `Retry-After`
@@ -38,6 +40,17 @@ function jitterDelay(attempt: number, baseDelayMs: number, maxDelayMs: number): 
   return Math.floor(Math.random() * upper);
 }
 
+/** A 429 that means "no credits left": waiting a second does not bring them back. */
+async function isSpentLimit(res: Response): Promise<boolean> {
+  if (res.status !== 429) return false;
+  try {
+    const body = (await res.clone().json()) as { error?: { code?: unknown } } | null;
+    return QUOTA_CODES.has(String(body?.error?.code));
+  } catch {
+    return false;
+  }
+}
+
 export async function fetchWithRetry(
   doFetch: () => Promise<Response>,
   opts: RetryOptions = {},
@@ -51,7 +64,7 @@ export async function fetchWithRetry(
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       const res = await doFetch();
-      if (!retryable.has(res.status) || attempt === maxRetries) return res;
+      if (!retryable.has(res.status) || attempt === maxRetries || (await isSpentLimit(res))) return res;
       const retryAfterMs = parseRetryAfter(res.headers.get('retry-after'));
       const delay = retryAfterMs ?? jitterDelay(attempt, baseDelayMs, maxDelayMs);
       await new Promise<void>((resolve) => setTimeout(resolve, delay));

@@ -73,6 +73,20 @@ describe('withResponse / error refinement', () => {
     await expect(aw.client.POST('/chart', { body: {} as never })).rejects.toBeInstanceOf(QuotaExceededError);
   });
 
+  it.each(['CREDITS_EXHAUSTED', 'KEY_BUDGET_EXHAUSTED', 'SPEND_CAP_REACHED'])('classifies 429 %s as QuotaExceededError', async (code) => {
+    let calls = 0;
+    const fetcher = makeFetcher(async () => {
+      calls++;
+      return new Response(JSON.stringify({ ok: false, error: { code, message: 'limit' } }), {
+        status: 429,
+        headers: { 'content-type': 'application/json' },
+      });
+    });
+    const aw = new Astroway({ apiKey: 'aw_test_x', fetch: fetcher });
+    await expect(aw.client.POST('/chart', { body: {} as never })).rejects.toBeInstanceOf(QuotaExceededError);
+    expect(calls).toBe(1);
+  });
+
   it('classifies HTTP 402 as QuotaExceededError', async () => {
     const fetcher = makeFetcher(async () =>
       new Response(
